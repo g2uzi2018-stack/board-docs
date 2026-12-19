@@ -8,7 +8,7 @@
 | `ClockBuilderDesktopSwInstall.zip`、`CP210x_Windows_Drivers.zip` 等工具 | 官方站下载即可 |
 | `ZYNQ扩展模块测试.zip` 及 `配套模块/` 下全部 zip | 按模块另取；多重复 `_20250423` 副本 |
 | CAD：`.DSN` / `.PcbDoc` / `.brd` / 大 `.dxf` | 超 15 MB 或源工程；已留 PDF 原理图/尺寸 |
-| `02_芯片手册` / `03_其它资料` 中 AMD UG585、UG865、HDMI 规范全文等 | 大且常更新；`01-links` 外链 |
+| `02_芯片手册` / `03_其它资料` 中 AMD UG585、UG865、HDMI 规范全文等 | 大且常更新。[资料链接](../01-links/LINKS.md)列出两份 AMD 文档的检索方式 |
 | `AX7021开发板用户手册.pdf`（非 B）| 与 B 版重叠，保留更新的 **AX7021B** 手册 |
 | 所有文件名带 `(1)` 的重复副本 | 去重 |
 

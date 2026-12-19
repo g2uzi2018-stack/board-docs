@@ -2,7 +2,7 @@
 
 ![实物](photo.jpg)
 
-大夏龙雀（DX-SMART）的 USB 转串口小板，外壳透明，丝印 `Type-C>>TTL`、`DX-PJ15-V1.1`。用于电脑和 ESP32 / GNSS / 4G 模块之间的串口调试，不占 ESP32 的 GPIO。
+大夏龙雀（DX-SMART）的 USB 转串口小板，外壳透明，丝印 `Type-C>>TTL`、`DX-PJ15-V1.1`。电脑通过它直接调试 GNSS / 4G 模块时，无需经过 ESP32。调试 ESP32 本身时使用下文的 UART0 引脚。
 
 ## 引脚（照片丝印，排序以实物为准）
 
@@ -27,4 +27,4 @@
 
 ## 资料
 
-- 大夏龙雀官网（串口转换器分类）：https://www.szdx-smart.com/cpzx-2.html ；PJ15 规格书待补。
+- 大夏龙雀官网（串口转换器分类）：https://www.szdx-smart.com/cpzx-2.html

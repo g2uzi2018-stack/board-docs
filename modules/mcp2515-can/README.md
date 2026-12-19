@@ -47,4 +47,4 @@
 ## 资料
 
 - MCP2515 数据手册（Microchip 官方）：https://ww1.microchip.com/downloads/en/DeviceDoc/MCP2515-Family-Data-Sheet-DS20001801K.pdf
-- TJA1050 数据手册（NXP，已停产）：原官方链接 `https://www.nxp.com/docs/en/data-sheet/TJA1050.pdf` 目前返回 404，待补。
+- 若 U1 丝印确认为 TJA1050，参见 [NXP TJA1050 产品状态](https://www.nxp.com/products/interfaces/can-transceivers/legacy-can/high-speed-can-transceiver%3ATJA1050?tab=Package_Quality_Tab)。该系列已进入停产阶段（End of Life），部分订货号已停产。

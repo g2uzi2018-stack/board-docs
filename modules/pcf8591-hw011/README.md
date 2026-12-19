@@ -41,16 +41,29 @@
 
 ## 库与示例
 
-- Arduino 直接用 `Wire`：
+- Arduino 草图中包含 `<Wire.h>`，在 `setup()` 里初始化 `Serial` 并调用一次 `Wire.begin(8, 9)`。调用 `readAdc(ch)` 时传入通道号 0–3，成功返回 0–255，通信失败返回 -1。
 
 ```cpp
-Wire.begin(8, 9);
-Wire.beginTransmission(0x48); Wire.write(0x40 | ch); Wire.endTransmission(); // 选通道 + 开 DAC
-Wire.requestFrom(0x48, 2); Wire.read(); int v = Wire.read();               // 丢弃旧值
+int readAdc(uint8_t ch) {
+  Wire.beginTransmission(0x48);
+  Wire.write(0x40 | ch);  // 选通道并启用 DAC
+  const uint8_t status = Wire.endTransmission();
+  if (status != 0) {
+    Serial.printf("PCF8591 endTransmission=%d\n", status);
+    return -1;  // 选通道失败，继续读可能得到原通道的数据
+  }
+  const size_t count = Wire.requestFrom(0x48, 2);
+  if (count != 2) {
+    Serial.printf("PCF8591 received %u/2 bytes\n", (unsigned)count);
+    return -1;
+  }
+  Wire.read();  // 第一个字节是上一次的转换结果
+  return Wire.read();
+}
 ```
 
 - ESP-IDF：`i2c_master` 驱动，同样的控制字节。
 
 ## 资料
 
-- PCF8591 数据手册（NXP，芯片已停产）：原官方链接 `https://www.nxp.com/docs/en/data-sheet/PCF8591.pdf` 目前返回 404，待找到官方存档地址。
+- [NXP PCF8591（已停产）](https://www.nxp.com/products/PCF8591)，查阅数据手册时重点看控制字节和 ADC 读时序。

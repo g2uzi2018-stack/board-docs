@@ -1,6 +1,6 @@
 # ALINX AX7021 / AX7021B
 
-黑金（ALINX）Zynq-7000 开发板，工业级 **XC7Z020-2CLG484I**，核心板 **AC7021B** + 底板。
+以下规格对应黑金（ALINX）**AX7021B** 开发板，由 **AC7021B** 核心板和底板组成，采用工业级 Zynq-7000 SoC。非 B 版 AX7021 的底板原理图另列在[资料索引](00-essential/README_zh.md)中。
 
 ## 一眼规格
 
@@ -19,7 +19,7 @@
 
 ## 目录
 
-- [`00-essential/`](00-essential/) — 用户手册、底板/核心板原理图与尺寸、关键芯片手册
+- [`00-essential/`](00-essential/README_zh.md) — 用户手册、底板/核心板原理图与尺寸、关键芯片手册
 - [`01-links/`](01-links/LINKS.md) — 官方 2023.1 例程仓库、ReadTheDocs、产品页（大文件外链）
 - [`examples/`](examples/EXAMPLES.md) — 官方例程名称索引
 
@@ -30,4 +30,4 @@ Debian 13 主机适合日常编辑与文档，不建议裸机硬装 Xilinx 工�
 
 ## 本仓库刻意不收录
 
-课程 `course_s1`～`s4` 多 GB zip、ClockBuilder、驱动重复包、AMD UG585/UG865 等大手册（改走链接）、`.DSN` / `.PcbDoc` / `.brd` CAD 源、115 MB「多端口以太网应用」zip。
+课程压缩包、CAD 源工程和工具安装包等详见[未收录资料说明](00-essential/SKIPPED.md)。

@@ -27,14 +27,17 @@
 
 ## 接 YD-ESP32-S3
 
-ESP32-S3 只有 3 个 UART：UART0 是下载 / 日志口，UART1 给了 RS-485，UART2 给了 GNSS。4G 有两种接法：
+按[模块分配表](../README.md)，UART0 用于下载和日志，UART1 给 RS-485，UART2 给 GNSS。4G 有两种串口分配方案，两种方案的 TX、RX 接线相同。
 
-| 模块 | ESP32-S3 | 说明 |
-|---|---|---|
-| TX | GPIO6 | 方案 A：日志改走 USB-CDC（Arduino 里 `USB CDC On Boot: Enabled`），把 UART0 重映射到 GPIO7(TX)/GPIO6(RX) 给 4G |
-| RX | GPIO7 | 方案 B：不同时用 RS-485 时，把 UART1 切到这两个脚 |
-| EN | 不接（默认高）或接到有余量的 GPIO | |
-| VIN / GND | 外部 5–12 V / G（共地）| |
+- 方案 A 将日志改走 USB-CDC（Arduino 里 `USB CDC On Boot: Enabled`），把 UART0 重映射给 4G。
+- 方案 B 在不使用 RS-485 时将 UART1 切给 4G。
+
+| 模块 | ESP32-S3 |
+|---|---|
+| TX | GPIO6（RX） |
+| RX | GPIO7（TX） |
+| EN | 不接（默认高）或接到有余量的 GPIO |
+| VIN / GND | 外部 5–12 V / G（共地） |
 
 ## 库
 

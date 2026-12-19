@@ -7,20 +7,19 @@
 
 | 文件 | 用途 |
 |------|------|
-| `README_zh.md` | 先看这个 |
-| `pinout.jpg` | **官方引脚图**（来自 vcc-gnd `IMG/img11.jpg`）|
-| `PINOUT.md` | 排针对照表 |
-| `board_photo.png` / `board_overview.png` | 认板 |
-| `block_diagram.png` | 功能框图 |
-| `schematic_v1.4.pdf` | 板级原理图（与官方仓库 SHA 一致，当前正版 **V1.4**）|
-| `mechanical_metric.pdf` / `mechanical_inch.pdf` | 结构尺寸 |
-| `esp32-s3-wroom-1_datasheet_en.pdf` / `_cn.pdf` | 乐鑫模组手册 |
+| [pinout.jpg](pinout.jpg) | **官方引脚图**（来自 vcc-gnd `IMG/img11.jpg`）|
+| [PINOUT.md](PINOUT.md) | 排针对照表 |
+| [board_photo.png](board_photo.png) / [board_overview.png](board_overview.png) | 芯片与模组的关系 / 开发板正反面 |
+| [block_diagram.png](block_diagram.png) | 功能框图 |
+| [schematic_v1.4.pdf](schematic_v1.4.pdf) | 板级原理图 V1.4，文件 SHA 与核对时的官方仓库版本一致 |
+| [mechanical_metric.pdf](mechanical_metric.pdf) / [mechanical_inch.pdf](mechanical_inch.pdf) | 结构尺寸 |
+| [中文手册](esp32-s3-wroom-1_datasheet_cn.pdf) / [英文手册](esp32-s3-wroom-1_datasheet_en.pdf) | 乐鑫 ESP32-S3-WROOM-1 模组手册 |
 
 未收录：MicroPython 固件包、下载工具安装包、Altium 源文件（官方仓库有 `.PcbDoc`，体积大）。
 
 ## 两个 Type-C 怎么用
 
-1. **CH343P 口**：烧录 + `Serial` 日志，最省心。
+1. **CH343P 口**：烧录和 UART0 日志。Arduino 示例的串口设置见[示例说明](../examples/EXAMPLES.md)。
 2. **原生 USB 口**：USB Device / OTG / JTAG；固件异常时可按住 BOOT 再按 RST 进下载模式。
 
 ## 关键 GPIO
@@ -36,9 +35,8 @@
 
 ## 确认你手上的容量 SKU
 
-1. 看 WROOM 金属盖丝印（常见 `N16R8`）。
-2. 烧 [`../examples/arduino/03_flash_psram_check`](../examples/arduino/03_flash_psram_check/)。
-3. 再设 Arduino / ESP-IDF 的 Flash 与 PSRAM。
+1. 按 WROOM 金属盖丝印查[型号对照表](../README.md#flash--psram-变体)，设置 Flash 容量和 PSRAM 类型。
+2. 用 [03_flash_psram_check](../examples/arduino/03_flash_psram_check/03_flash_psram_check.ino) 核对固件识别到的容量。若 PSRAM 显示为 0，也可能是未启用或初始化失败。
 
 ## 上电注意
 

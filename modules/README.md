@@ -33,7 +33,7 @@
 | 功能 | GPIO | 用于 |
 |---|---|---|
 | I2C SDA / SCL | 8 / 9 | OLED、PCF8591（共用一条总线，地址不冲突）|
-| SPI SCK / MOSI / MISO | 12 / 11 / 13 | TFT、触摸、SD 卡、W5500 共用 SPI2(FSPI) |
+| SPI SCK / MOSI / MISO | 12 / 11 / 13 | TFT、触摸、SD 卡、W5500、MCP2515 共用 SPI2(FSPI) |
 | TFT CS / DC / RST / LED | 10 / 14 / 21 / 47 | TFT |
 | 触摸 T_CS / T_IRQ | 1 / 2 | XPT2046 |
 | SD_CS | 42 | TFT 背面 SD 卡座 |
@@ -43,9 +43,9 @@
 | MCP2515 CS / INT | 38 / 15 | CAN 模块（共用 SPI2，SO/INT 要分压）|
 | UART2 TX / RX | 4 / 5 | GNSS（模块 RXD / TXD）|
 | GNSS 1PPS | 47（可选）| 要用的话 TFT 背光改接 3V3，把 GPIO47 让出来 |
-| 4G TX / RX | 7 / 6 | UART0 重映射过来（日志改走 USB-CDC），或者分时借用 UART1 |
+| ESP32-S3 UART TX / RX | 7 / 6 | 4G 模块 RX / TX，重映射 UART0（日志改走 USB-CDC）或分时借用 UART1 |
 
-可用的空闲 GPIO 到这里基本用完了。DX-PJ15 USB 转串口模块不占 GPIO。
+按上表同时接入各模块后，可用的空闲 GPIO 基本用完了。DX-PJ15 单独连接电脑和外部模块时不占 ESP32-S3 的 GPIO。用它查看开发板串口日志时会用到 [UART0](usb-ttl-dx-pj15/README.md)，与上表把 UART0 分给 4G 的方案不能同时使用。
 
 注：GPIO39–42 是 JTAG 引脚，用 USB-JTAG（内置）调试时不受影响；如果要外接 JTAG 调试器，需要重新分配这几个脚（GPIO4–7 现在已经给了 GNSS 和 4G）。W5500 跑高速 SPI 时，也可以单独开一条 SPI3 给它，减少和屏幕抢总线。
 

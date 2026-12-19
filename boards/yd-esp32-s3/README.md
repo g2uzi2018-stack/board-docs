@@ -1,11 +1,10 @@
 # YD-ESP32-S3（源地 / VCC-GND）
 
-**已确认板卡**：源地工作室（VCC-GND Studio）**YD-ESP32-S3** 核心板。  
-PCB 背面常见丝印 `YD-ESP32-23`（同板型）；模组为乐鑫 **ESP32-S3-WROOM-1**。
+源地工作室（VCC-GND Studio）**YD-ESP32-S3** 核心板，搭载乐鑫 **ESP32-S3-WROOM-1** 模组。[随库照片](00-essential/board_overview.png)中的 PCB 背面标有 `YD-ESP32-S3` 和 `2022-V1.2`。同板型也有背面标为 `YD-ESP32-23` 的版本，见 [2022-V1.3 实物照](https://github.com/rtek1000/YD-ESP32-23/blob/main/YD-ESP32-23_V1120.jpg)。
 
 这不是乐鑫官方 DevKitC-1，而是 VCC-GND 设计的双 Type-C 开发板。正版资料与原理图见 [vcc-gnd/YD-ESP32-S3](https://github.com/vcc-gnd/YD-ESP32-S3)。
 
-## 两个 Type-C（你的描述正确）
+## 两个 Type-C
 
 | 接口 | 芯片 / 走线 | 用途 |
 |------|-------------|------|
@@ -28,15 +27,15 @@ PCB 背面常见丝印 `YD-ESP32-23`（同板型）；模组为乐鑫 **ESP32-S3
 
 ## Flash / PSRAM 变体
 
-同一 PCB 可焊不同容量的 WROOM-1。公开常见 SKU：
+同一 PCB 可焊不同容量的 WROOM-1。下表摘自[乐鑫模组手册](00-essential/esp32-s3-wroom-1_datasheet_cn.pdf)第 3 页表 1-1。
 
 | 模组后缀 | Flash | PSRAM |
 |----------|------:|------:|
-| N8R2 | 8 MB | 2 MB |
-| N8R8 | 8 MB | 8 MB |
-| **N16R8** | 16 MB | 8 MB（市面最常见） |
+| N8R2 | 8 MB | 2 MB（Quad SPI） |
+| N8R8 | 8 MB | 8 MB（Octal SPI） |
+| **N16R8** | 16 MB | 8 MB（Octal SPI） |
 
-「N8R16」**不是**源地公开常见命名。请看模组金属盖丝印，或烧 `examples/arduino/03_flash_psram_check` 再设 IDE 的 Flash Size / PSRAM。
+先按金属盖丝印和手册设置 Flash Size 与 PSRAM，再用[容量示例](examples/arduino/03_flash_psram_check/03_flash_psram_check.ino)核对固件识别结果。PSRAM 为 0 表示当前不可用，单凭该值无法判断模组是否带 PSRAM。
 
 ## 板上要点
 
@@ -44,20 +43,20 @@ PCB 背面常见丝印 `YD-ESP32-23`（同板型）；模组为乐鑫 **ESP32-S3
 - UART0 TX/RX：GPIO43 / GPIO44（走 CH343；旁路 TX/RX LED）
 - BOOT：GPIO0；RST：外部复位
 - 八线 Flash/PSRAM 模组：**GPIO35 / 36 / 37 外部不可用**
-- 引脚图：`00-essential/pinout.jpg` + `PINOUT.md`
+- [引脚图与排针对照表](00-essential/PINOUT.md)
 
 ## 目录
 
-- [`00-essential/`](00-essential/) — 原理图、手册、引脚、板照
+- [`00-essential/`](00-essential/README_zh.md) — 原理图、手册、引脚、板照
 - [`01-links/`](01-links/LINKS.md) — 官方与乐鑫文档入口
-- [`examples/`](examples/) — Hello / RGB / 容量检测
+- [`examples/`](examples/EXAMPLES.md) — Hello / RGB / 容量检测
 
 ## Arduino 建议参数
 
 ```text
 Board: ESP32S3 Dev Module
-Flash Size: 按检测或丝印（常见 16MB）
-PSRAM: OPI / Octal（有 PSRAM 时）
+Flash Size: 按模组丝印查表
+PSRAM: 按模组对应的 PSRAM 类型选择（见上表）
 Upload Port: CH343 对应串口
 RGB LED: GPIO48
 ```

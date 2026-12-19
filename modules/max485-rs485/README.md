@@ -44,5 +44,5 @@ RE 和 DE 一般短接在一起，用一个 GPIO 控制：高=发送，低=接�
 
 ## 资料
 
-- MAX485 数据手册（ADI 官方）：https://www.analog.com/media/en/technical-documentation/data-sheets/MAX1487-MAX491.pdf （本次整理环境访问被拦截，链接待浏览器确认）
+- MAX485 数据手册（ADI，直链可用性待确认）：https://www.analog.com/media/en/technical-documentation/data-sheets/MAX1487-MAX491.pdf
 - 3.3 V 替代芯片示例 SN65HVD3082E（TI）：https://www.ti.com/lit/ds/symlink/sn65hvd3082e.pdf

@@ -22,7 +22,7 @@ boards/
 modules/            # 小模块，用途见下方「模块简报」
 ```
 
-每个板卡目录里，先读 `README.md`，再进 `00-essential/`。小模块先读 [modules/README.md](modules/README.md)。
+板卡入口见 [AX7021 / AX7021B](boards/alinx-ax7021/README.md) 和 [YD-ESP32-S3](boards/yd-esp32-s3/README.md)。[模块索引](modules/README.md)提供实物图和共用总线的 GPIO 分配。
 
 ## 模块简报
 
@@ -43,7 +43,7 @@ modules/            # 小模块，用途见下方「模块简报」
 ## 怎么用
 
 1. 打开对应板卡的 `README.md` 与 `00-essential/README_zh.md`。
-2. 完整 Vivado / ESP-IDF 工程与大教程：按该板卡 `01-links/LINKS.md` 从官方仓库拉取。
+2. [AX7021 例程索引](boards/alinx-ax7021/examples/EXAMPLES.md)给出官方工程和教程入口。[YD-ESP32-S3 示例](boards/yd-esp32-s3/examples/EXAMPLES.md)包含三个 Arduino 草图和 ESP-IDF 使用说明。
 3. AX7021 工具链与例程以 **Vivado / Vitis / PetaLinux 2023.1** 与 [alinxalinx/AX7021B_2023.1](https://github.com/alinxalinx/AX7021B_2023.1) 为准，不要用 2017 旧课件工程。
 
 ## 许可

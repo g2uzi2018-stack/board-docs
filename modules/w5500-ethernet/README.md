@@ -41,4 +41,3 @@ WIZnet W5500 硬件 TCP/IP 芯片（内建 8 个 Socket、10/100 MAC+PHY），RJ
 ## 资料
 
 - W5500 文档与数据手册（WIZnet 官方）：https://docs.wiznet.io/Product/Chip/Ethernet/W5500
-- HR911105A 数据手册：待补（HanRun 官网未找到稳定直链）。
